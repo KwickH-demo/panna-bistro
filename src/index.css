@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,750;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. All colors MUST be HSL. */
+
+@layer base {
+  :root {
+    --background: 42 63% 95%;
+    --foreground: 18 42% 12%;
+
+    --card: 42 56% 91%;
+    --card-foreground: 18 42% 12%;
+
+    --popover: 42 56% 93%;
+    --popover-foreground: 18 42% 12%;
+
+    --primary: 17 78% 35%;
+    --primary-foreground: 42 63% 95%;
+
+    --secondary: 118 28% 24%;
+    --secondary-foreground: 42 63% 95%;
+
+    --muted: 38 36% 83%;
+    --muted-foreground: 19 24% 34%;
+
+    --accent: 47 86% 55%;
+    --accent-foreground: 18 42% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 32 32% 75%;
+    --input: 32 32% 75%;
+    --ring: 17 78% 35%;
+
+    --radius: 0.45rem;
+
+    --spice: 7 74% 45%;
+    --spice-foreground: 42 63% 95%;
+    --leaf: 125 34% 25%;
+    --leaf-foreground: 42 63% 95%;
+    --brass: 39 78% 48%;
+    --coconut: 42 68% 96%;
+    --gradient-hero: linear-gradient(135deg, hsl(17 78% 35%) 0%, hsl(31 82% 44%) 43%, hsl(47 86% 55%) 100%);
+    --gradient-banana: radial-gradient(circle at 20% 20%, hsl(50 88% 82% / 0.7), transparent 34%), linear-gradient(135deg, hsl(42 63% 95%), hsl(37 52% 88%));
+    --gradient-spice: radial-gradient(circle at 50% 50%, hsl(7 74% 45% / 0.28), transparent 58%);
+    --shadow-warm: 0 22px 60px -28px hsl(17 78% 24% / 0.45);
+    --shadow-float: 0 28px 90px -34px hsl(18 42% 12% / 0.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--gradient-banana);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer utilities {
+  .reveal-on-scroll {
+    animation: reveal-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 28%;
+  }
+
+  .texture-grain {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 0.7px, transparent 0.7px);
+    background-size: 18px 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll,
+    .motion-safe\:animate-steam-rise,
+    .motion-safe\:animate-marquee {
+      animation: none;
+    }
+  }
+}
